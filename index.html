@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Problem Solver</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4ff;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input, button {
+            padding: 12px;
+            margin: 10px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Daily Problem Solver</h1>
+
+        <p>Calculate your percentage easily!</p>
+
+        <input id="obtained"
+        type="number" placeholder="Obtained marks">
+
+        <input id="total"
+        type="number" placeholder="Total marks">
+
+        <br>
+
+        <button onclick="calculate()">
+            Calculate
+        </button>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+    <script>
+        function calculate() {
+
+            let obtained =
+            Number(document.getElementById("obtained").value);
+
+            let total =
+            Number(document.getElementById("total").value);
+
+            if (total <= 0 || obtained < 0 || obtained > total) {
+                document.getElementById("result").innerText =
+                "Please enter valid marks.";
+                return;
+            }
+
+            let percentage = (obtained / total) * 100;
+
+            document.getElementById("result").innerText =
+            "Your Percentage: " + percentage.toFixed(2) + "%";
+        }
+    </script>
+
+</body>
+</html>
