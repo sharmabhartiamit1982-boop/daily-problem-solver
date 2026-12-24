@@ -1,83 +1,587 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Daily Problem Solver</title>
-<meta name="google-site-verification" content="eVEkN_Vs4dIkO-_REx3wDeE41mAVGi_f1asGJ6cxYDo" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Problem Solver - Free Online Calculators</title>
+
+    <meta name="description" content="Use free online calculators for percentages, age, discounts, GST and unit conversions. Simple, fast and easy-to-use tools.">
+
+    <meta name="google-site-verification" content="eVEkN_Vs4dIkO-_REx3wDeE41mAVGi_f1asGJ6cxYDo">
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
-            background: #f0f4ff;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 15px;
             text-align: center;
-            padding: 40px;
         }
 
-        .box {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 400px;
-            margin: auto;
+        header h1 {
+            margin: 0;
+            font-size: 32px;
         }
 
-        input, button {
+        nav {
+            background: #1e3a8a;
             padding: 12px;
-            margin: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 8px 12px;
+            font-size: 15px;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .intro h2 {
+            color: #172554;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        .calculator {
+            background: white;
+            padding: 25px;
+            margin: 22px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .calculator h2 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
         }
 
         button {
-            background: blue;
+            background: #2563eb;
             color: white;
             border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
             cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 18px;
+            font-weight: bold;
+            color: #166534;
+            overflow-wrap: anywhere;
+        }
+
+        .info {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 22px 0;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 35px;
+        }
+
+        footer a {
+            color: white;
+            margin: 0 8px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="box">
+<header>
+    <h1>Daily Problem Solver</h1>
+    <p>Simple and free calculators for everyday problems</p>
+</header>
 
-        <h1>Daily Problem Solver</h1>
+<nav>
+    <a href="#percentage">Percentage</a>
+    <a href="#age">Age</a>
+    <a href="#discount">Discount</a>
+    <a href="#gst">GST</a>
+    <a href="#converter">Unit Converter</a>
+</nav>
 
-        <p>Calculate your percentage easily!</p>
+<section class="intro">
+    <h2>Welcome to Daily Problem Solver</h2>
+    <p>
+        Need help with everyday calculations?
+        Use our free online calculators to save time and get quick results.
+    </p>
+    <p>
+        Whether you want to calculate your exam percentage,
+        find your age, calculate a discount or convert units,
+        you can do it here.
+    </p>
+</section>
 
-        <input id="obtained"
-        type="number" placeholder="Obtained marks">
+<main class="container">
 
-        <input id="total"
-        type="number" placeholder="Total marks">
+    <!-- Percentage Calculator -->
 
-        <br>
+    <section class="calculator" id="percentage">
+        <h2>1. Percentage Calculator</h2>
 
-        <button onclick="calculate()">
-            Calculate
-        </button>
+        <p>
+            Calculate your examination percentage using your
+            obtained marks and total marks.
+        </p>
 
-        <h2 id="result"></h2>
+        <input type="number" id="obtained"
+        placeholder="Obtained marks" min="0">
 
-    </div>
+        <input type="number" id="total"
+        placeholder="Total marks" min="1">
 
-    <script>
-        function calculate() {
+        <button onclick="calculatePercentage()">Calculate Percentage</button>
 
-            let obtained =
-            Number(document.getElementById("obtained").value);
+        <p class="result" id="percentageResult" aria-live="polite"></p>
 
-            let total =
-            Number(document.getElementById("total").value);
+        <p><strong>Formula:</strong> (Obtained Marks ÷ Total Marks) × 100</p>
+    </section>
 
-            if (total <= 0 || obtained < 0 || obtained > total) {
-                document.getElementById("result").innerText =
-                "Please enter valid marks.";
-                return;
+
+    <!-- Age Calculator -->
+
+    <section class="calculator" id="age">
+        <h2>2. Age Calculator</h2>
+
+        <p>
+            Enter your date of birth to calculate your age
+            in years, months and days.
+        </p>
+
+        <input type="date" id="birthDate">
+
+        <button onclick="calculateAge()">Calculate Age</button>
+
+        <p class="result" id="ageResult" aria-live="polite"></p>
+    </section>
+
+
+    <!-- Discount Calculator -->
+
+    <section class="calculator" id="discount">
+        <h2>3. Discount Calculator</h2>
+
+        <p>
+            Find the discount amount and final price of a product.
+        </p>
+
+        <input type="number" id="originalPrice"
+        placeholder="Original price" min="0">
+
+        <input type="number" id="discountPercent"
+        placeholder="Discount percentage" min="0" max="100">
+
+        <button onclick="calculateDiscount()">Calculate Discount</button>
+
+        <p class="result" id="discountResult" aria-live="polite"></p>
+    </section>
+
+
+    <!-- GST Calculator -->
+
+    <section class="calculator" id="gst">
+        <h2>4. GST Calculator</h2>
+
+        <p>
+            Calculate GST on a product or find the price
+            before GST was added.
+        </p>
+
+        <input type="number" id="gstAmount"
+        placeholder="Enter amount" min="0">
+
+        <select id="gstRate">
+            <option value="5">GST 5%</option>
+            <option value="12">GST 12%</option>
+            <option value="18" selected>GST 18%</option>
+            <option value="28">GST 28%</option>
+        </select>
+
+        <select id="gstMode">
+            <option value="add">Add GST to amount</option>
+            <option value="remove">Remove GST from amount</option>
+        </select>
+
+        <button onclick="calculateGST()">Calculate GST</button>
+
+        <p class="result" id="gstResult" aria-live="polite"></p>
+    </section>
+
+
+    <!-- Unit Converter -->
+
+    <section class="calculator" id="converter">
+        <h2>5. Unit Converter</h2>
+
+        <p>
+            Convert common units of length, weight and temperature.
+        </p>
+
+        <select id="unitType" onchange="updateUnits()">
+            <option value="length">Length</option>
+            <option value="weight">Weight</option>
+            <option value="temperature">Temperature</option>
+        </select>
+
+        <input type="number" id="unitValue"
+        placeholder="Enter value">
+
+        <select id="fromUnit"></select>
+
+        <select id="toUnit"></select>
+
+        <button onclick="convertUnit()">Convert</button>
+
+        <p class="result" id="unitResult" aria-live="polite"></p>
+    </section>
+
+
+    <!-- Information -->
+
+    <section class="info">
+        <h2>Why Use Daily Problem Solver?</h2>
+
+        <p>
+            Daily Problem Solver provides simple online tools
+            for students, shoppers and anyone who needs quick
+            everyday calculations.
+        </p>
+
+        <ul>
+            <li>Free online calculators.</li>
+            <li>Easy-to-use interface.</li>
+            <li>Quick calculation results.</li>
+            <li>Works on mobile phones and computers.</li>
+            <li>No account required.</li>
+        </ul>
+    </section>
+
+
+    <section class="info">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Are these calculators free?</h3>
+        <p>Yes, all calculators on this website are free to use.</p>
+
+        <h3>Can I use this website on my phone?</h3>
+        <p>Yes, the website is designed to work on phones, tablets and computers.</p>
+
+        <h3>Do I need to create an account?</h3>
+        <p>No, you can use the calculators without creating an account.</p>
+
+        <h3>How is percentage calculated?</h3>
+        <p>Divide your obtained marks by total marks and multiply the result by 100.</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Daily Problem Solver. All rights reserved.</p>
+    <p>Simple tools for everyday calculations.</p>
+</footer>
+
+
+<script>
+
+    // Percentage Calculator
+
+    function calculatePercentage() {
+        let obtained = Number(document.getElementById("obtained").value);
+        let total = Number(document.getElementById("total").value);
+        let result = document.getElementById("percentageResult");
+
+        if (
+            document.getElementById("obtained").value === "" ||
+            document.getElementById("total").value === "" ||
+            !Number.isFinite(obtained) ||
+            !Number.isFinite(total) ||
+            total <= 0 || obtained < 0 || obtained > total
+        ) {
+            result.innerText = "Please enter valid marks.";
+            return;
+        }
+
+        let percentage = (obtained / total) * 100;
+
+        result.innerText = "Your Percentage: " + percentage.toFixed(2) + "%";
+    }
+
+
+    // Age Calculator
+
+    function calculateAge() {
+        let birthInput = document.getElementById("birthDate").value;
+        let result = document.getElementById("ageResult");
+
+        if (!birthInput) {
+            result.innerText = "Please enter your date of birth.";
+            return;
+        }
+
+        let birth = new Date(birthInput + "T00:00:00");
+        let today = new Date();
+
+        today.setHours(0, 0, 0, 0);
+
+        if (birth > today) {
+            result.innerText = "Date of birth cannot be in the future.";
+            return;
+        }
+
+        let years = today.getFullYear() - birth.getFullYear();
+        let months = today.getMonth() - birth.getMonth();
+        let days = today.getDate() - birth.getDate();
+
+        if (days < 0) {
+            months--;
+
+            let previousMonth = new Date(
+                today.getFullYear(),
+                today.getMonth(),
+                0
+            );
+
+            days += previousMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        result.innerText =
+            "Your Age: " + years + " years, " +
+            months + " months and " + days + " days.";
+    }
+
+
+    // Discount Calculator
+
+    function calculateDiscount() {
+        let priceInput = document.getElementById("originalPrice").value;
+        let discountInput = document.getElementById("discountPercent").value;
+
+        let price = Number(priceInput);
+        let discount = Number(discountInput);
+
+        let result = document.getElementById("discountResult");
+
+        if (
+            priceInput === "" || discountInput === "" ||
+            !Number.isFinite(price) || !Number.isFinite(discount) ||
+            price < 0 || discount < 0 || discount > 100
+        ) {
+            result.innerText = "Please enter valid values.";
+            return;
+        }
+
+        let saved = price * discount / 100;
+        let finalPrice = price - saved;
+
+        result.innerText =
+            "Discount: ₹" + saved.toFixed(2) +
+            " | Final Price: ₹" + finalPrice.toFixed(2);
+    }
+
+
+    // GST Calculator
+
+    function calculateGST() {
+        let amountInput = document.getElementById("gstAmount").value;
+        let amount = Number(amountInput);
+
+        let rate = Number(document.getElementById("gstRate").value);
+        let mode = document.getElementById("gstMode").value;
+
+        let result = document.getElementById("gstResult");
+
+        if (
+            amountInput === "" ||
+            !Number.isFinite(amount) || amount < 0
+        ) {
+            result.innerText = "Please enter a valid amount.";
+            return;
+        }
+
+        let gst;
+        let finalAmount;
+        let baseAmount;
+
+        if (mode === "add") {
+            baseAmount = amount;
+            gst = amount * rate / 100;
+            finalAmount = amount + gst;
+        } else {
+            baseAmount = amount / (1 + rate / 100);
+            gst = amount - baseAmount;
+            finalAmount = amount;
+        }
+
+        result.innerText =
+            "Original Amount: ₹" + baseAmount.toFixed(2) +
+            " | GST: ₹" + gst.toFixed(2) +
+            " | Final Amount: ₹" + finalAmount.toFixed(2);
+    }
+
+
+    // Unit Converter
+
+    const units = {
+        length: ["Meter", "Kilometer", "Centimeter", "Millimeter", "Mile", "Foot"],
+        weight: ["Kilogram", "Gram", "Milligram", "Pound"],
+        temperature: ["Celsius", "Fahrenheit", "Kelvin"]
+    };
+
+    function updateUnits() {
+        let type = document.getElementById("unitType").value;
+
+        let from = document.getElementById("fromUnit");
+        let to = document.getElementById("toUnit");
+
+        from.innerHTML = "";
+        to.innerHTML = "";
+
+        units[type].forEach(unit => {
+            from.add(new Option(unit, unit));
+            to.add(new Option(unit, unit));
+        });
+
+        if (type === "length") {
+            to.value = "Kilometer";
+        } else if (type === "weight") {
+            to.value = "Gram";
+        } else {
+            to.value = "Fahrenheit";
+        }
+    }
+
+    function convertUnit() {
+        let type = document.getElementById("unitType").value;
+        let valueInput = document.getElementById("unitValue").value;
+
+        let value = Number(valueInput);
+
+        let from = document.getElementById("fromUnit").value;
+        let to = document.getElementById("toUnit").value;
+
+        let result = document.getElementById("unitResult");
+
+        if (valueInput === "" || !Number.isFinite(value)) {
+            result.innerText = "Please enter a valid number.";
+            return;
+        }
+
+        let converted;
+
+        if (type === "length") {
+            const factors = {
+                Meter: 1,
+                Kilometer: 1000,
+                Centimeter: 0.01,
+                Millimeter: 0.001,
+                Mile: 1609.344,
+                Foot: 0.3048
+            };
+
+            converted = value * factors[from] / factors[to];
+        }
+
+        else if (type === "weight") {
+            const factors = {
+                Kilogram: 1,
+                Gram: 0.001,
+                Milligram: 0.000001,
+                Pound: 0.45359237
+            };
+
+            converted = value * factors[from] / factors[to];
+        }
+
+        else {
+            let celsius;
+
+            if (from === "Celsius") {
+                celsius = value;
+            } else if (from === "Fahrenheit") {
+                celsius = (value - 32) * 5 / 9;
+            } else {
+                celsius = value - 273.15;
             }
 
-            let percentage = (obtained / total) * 100;
-
-            document.getElementById("result").innerText =
-            "Your Percentage: " + percentage.toFixed(2) + "%";
+            if (to === "Celsius") {
+                converted = celsius;
+            } else if (to === "Fahrenheit") {
+                converted = celsius * 9 / 5 + 32;
+            } else {
+                converted = celsius + 273.15;
+            }
         }
-    </script>
+
+        result.innerText =
+            value + " " + from + " = " +
+            converted.toFixed(4) + " " + to;
+    }
+
+    // Set up unit converter when page loads
+    updateUnits();
+
+</script>
 
 </body>
 </html>
